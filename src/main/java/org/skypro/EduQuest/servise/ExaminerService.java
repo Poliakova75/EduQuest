@@ -1,6 +1,8 @@
 package org.skypro.EduQuest.servise;
 import org.skypro.EduQuest.model.Question;
-import java.util.List;
+
+import java.util.Set;
+
 public interface ExaminerService {
-    List<Question> getQuestions(int amount);
+    Set<Question> getQuestions(int amount);
 }

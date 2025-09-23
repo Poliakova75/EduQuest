@@ -4,10 +4,8 @@ import org.skypro.EduQuest.model.Question;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
-
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
+import java.util.Set;
 
 public class ExaminerServiceImpl implements ExaminerService {
     private final QuestionService questionService;
@@ -29,12 +27,13 @@ public class ExaminerServiceImpl implements ExaminerService {
         uniqueQuestions.forEach(questionService::addQuestion);
     }
     @Override
-    public List<Question> getQuestions(int amount) {
-        List<Question> allQuestions = questionService.findAllQuestions();
-        if (amount > allQuestions.size()) { throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Запрашиваемое количество вопросов превышает доступное количество.");
+    public Set<Question> getQuestions(int amount) {
+        Set<Question> allQuestions = questionService.findAllQuestions();
+        if (amount > allQuestions.size()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Запрашиваемое количество вопросов превышает доступное количество.");
         }
-        List<Question> selectedQuestions = new ArrayList<>();
-        for (int i = 0; i < amount; i++) {
+        Set<Question> selectedQuestions = new HashSet<>();
+        while (selectedQuestions.size() < amount) {
             Question question = questionService.getRandomQuestion();
             if (question != null) {
                 selectedQuestions.add(question);

@@ -3,8 +3,12 @@ import org.junit.jupiter.api.Test;
 import org.skypro.EduQuest.model.Question;
 import org.junit.jupiter.api.BeforeEach;
 import org.skypro.EduQuest.servise.JavaQuestionService;
-import java.util.List;
+
+import java.util.Iterator;
+import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 public class JavaQuestionServiceTest {
     private JavaQuestionService questionService;
     @BeforeEach
@@ -15,16 +19,19 @@ public class JavaQuestionServiceTest {
     void testAddAndFindQuestion() {
         Question question = new Question("Какой тип данных используется для хранения целых чисел?", "int");
         questionService.addQuestion(question);
-        List<Question> questions = questionService.findAllQuestions();
+        Set<Question> questions = questionService.findAllQuestions();
         assertEquals(1, questions.size());
-        assertEquals("Какой тип данных используется для хранения целых чисел?", questions.get(0).getQuestion());
+        Iterator<Question> iterator = questions.iterator();
+        assertTrue(iterator.hasNext());
+        Question retrievedQuestion = iterator.next();
+        assertEquals("Какой тип данных используется для хранения целых чисел?", retrievedQuestion.getQuestion());
     }
     @Test
     void testRemoveQuestion() {
         Question question = new Question("Какой тип данных используется для хранения целых чисел?", "int");
         questionService.addQuestion(question);
         questionService.removeQuestion(question);
-        List<Question> questions = questionService.findAllQuestions();
+        Set<Question> questions = questionService.findAllQuestions();
         assertEquals(0, questions.size());
     }
 }

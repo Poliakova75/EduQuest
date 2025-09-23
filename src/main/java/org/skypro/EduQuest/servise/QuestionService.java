@@ -1,13 +1,9 @@
 package org.skypro.EduQuest.servise;
-
 import org.skypro.EduQuest.model.Question;
-
-import java.util.List;
-
+import java.util.Set;
 public interface QuestionService {
     void addQuestion(Question question);
     void removeQuestion(Question question);
-    List<Question> findAllQuestions();
-
+    Set<Question> findAllQuestions();
     Question getRandomQuestion();
 }

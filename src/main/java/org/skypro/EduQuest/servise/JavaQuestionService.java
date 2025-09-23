@@ -1,29 +1,38 @@
 package org.skypro.EduQuest.servise;
 import org.skypro.EduQuest.model.Question;
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+
+import java.util.*;
+
 @Service
 public class JavaQuestionService implements QuestionService {
-    private List<Question> questions = new ArrayList<>();
+    private Set<Question> questions = new HashSet<>();
     private final Random random = new Random();
     @Override
     public void addQuestion(Question question) {
-        for (Question q : questions) {
-            if (q.getQuestion().equals(question.getQuestion()) &&
-                    q.getAnswer().equals(question.getAnswer())) {
-                return;
-            }
-        }
         questions.add(question);
+    }
+    public Question add(String question, String answer) {
+        Question newQuestion = new Question(question, answer);
+        questions.add(newQuestion);
+        return newQuestion;
     }
     @Override
     public void removeQuestion(Question question) {
         questions.remove(question);
     }
+    public Question remove(Question question) {
+        if (questions.remove(question)) {
+            return question;
+        }
+        return null;
+    }
+
     @Override
-    public List<Question> findAllQuestions() {
+    public Set<Question> findAllQuestions() {
+        return questions;
+    }
+    public Collection<Question> getAll() {
         return questions;
     }
     public Question getRandomQuestion() {
@@ -31,6 +40,6 @@ public class JavaQuestionService implements QuestionService {
             return null;
         }
         int index = random.nextInt(questions.size());
-        return questions.get(index);
+        return questions.toArray(new Question[0])[index];
     }
 }

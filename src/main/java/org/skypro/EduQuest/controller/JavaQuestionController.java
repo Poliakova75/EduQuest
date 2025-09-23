@@ -3,7 +3,8 @@ import org.skypro.EduQuest.model.Question;
 import org.skypro.EduQuest.servise.JavaQuestionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
+import java.util.Set;
+
 @RestController
 @RequestMapping("/exam/java")
 public class JavaQuestionController {
@@ -21,7 +22,7 @@ public class JavaQuestionController {
         javaQuestionService.removeQuestion(new Question(question, answer));
     }
     @GetMapping
-    public List<Question> getAllQuestions() {
+    public Set<Question> getAllQuestions() {
         return javaQuestionService.findAllQuestions();
     }
 }
